@@ -1,0 +1,20 @@
+https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/ # credit card charge dispute
+https://www.consumerfinance.gov/ask-cfpb/am-i-responsible-for-unauthorized-charges-if-my-credit-cards-are-lost-or-stolen-en-29/ # unauthorized credit card charges
+https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-my-payment-does-not-show-on-my-credit-card-statement-en-77/ # missing credit card payment
+https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/ # credit report error dispute
+https://www.consumerfinance.gov/ask-cfpb/what-if-i-disagree-with-the-results-of-my-credit-report-dispute-en-1327/ # disagree with credit report dispute
+https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-when-a-debt-collector-contacts-me-en-1695/ # debt collector initial contact
+https://www.consumerfinance.gov/ask-cfpb/what-can-i-do-if-a-debt-collector-contacts-me-about-a-debt-i-already-paid-or-dont-think-i-owe-en-1403/ # disputed or paid debt collection
+https://www.consumerfinance.gov/ask-cfpb/my-mortgage-servicer-has-not-responded-to-a-notice-of-error-or-information-request-that-i-sent-what-can-i-do-en-211/ # mortgage servicer error notice
+https://www.consumerfinance.gov/ask-cfpb/is-there-a-limit-on-how-much-my-mortgage-lender-can-make-me-pay-each-month-for-insurance-and-taxes-the-escrow-en-200/ # mortgage escrow payment limits
+https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-get-tax-bill-from-city-county-saying-mortgage-servicer-did-not-pay-my-taxes-en-218/ # mortgage servicer unpaid taxes
+https://www.consumerfinance.gov/ask-cfpb/what-is-an-overdraft-en-1035/ # bank overdraft fees
+https://www.consumerfinance.gov/ask-cfpb/how-long-can-a-bank-or-credit-union-hold-funds-i-deposited-en-1023/ # bank deposit hold
+https://www.consumerfinance.gov/ask-cfpb/i-opened-a-free-checking-account-but-there-are-fees-charged-on-my-account-can-my-bankcredit-union-do-that-en-961/ # checking account unexpected fees
+https://www.consumerfinance.gov/ask-cfpb/what-is-student-loan-servicer-en-583/ # student loan servicer role
+https://www.consumerfinance.gov/ask-cfpb/what-are-my-options-debt-collection-agency-contacts-me-about-student-loans-en-655/ # student loan debt collection
+https://www.consumerfinance.gov/ask-cfpb/what-is-a-remittance-transfer-and-what-are-my-rights-en-1161/ # remittance and wire transfer rights
+https://www.consumerfinance.gov/ask-cfpb/how-do-i-notify-the-remittance-transfer-provider-about-a-mistake-with-my-money-transfer-en-1753/ # money transfer error notice
+https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-my-money-back-after-i-discover-an-unauthorized-transaction-or-money-missing-from-my-bank-account-en-1017/ # unauthorized bank transfer fraud
+https://www.consumerfinance.gov/ask-cfpb/can-i-close-my-account-whenever-i-want-en-957/ # closing a bank account
+https://www.consumerfinance.gov/ask-cfpb/where-can-i-file-a-financial-aid-or-student-loan-complaint-en-2088/ # filing a financial complaint
