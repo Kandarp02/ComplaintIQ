@@ -1,0 +1,15 @@
+{
+  "Bank account or service": "bank_account",
+  "Checking or savings account": "bank_account",
+  "Credit card": "credit_card",
+  "Credit card or prepaid card": "credit_card",
+  "Credit reporting": "credit_reporting",
+  "Credit reporting or other personal consumer reports": "credit_reporting",
+  "Credit reporting, credit repair services, or other personal consumer reports": "credit_reporting",
+  "Debt collection": "debt_collection",
+  "Money transfer, virtual currency, or money service": "money_transfer",
+  "Money transfers": "money_transfer",
+  "Mortgage": "mortgage",
+  "Prepaid card": "credit_card",
+  "Student loan": "student_loan"
+}
