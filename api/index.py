@@ -2,6 +2,8 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from core.analyze import analyze
 from core.gate import decide
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(title="ComplaintIQ")
 
@@ -27,3 +29,9 @@ def process(body: ComplaintIn):
         print("analyze failed:", type(e).__name__)
         raise HTTPException(status_code=502, detail="Analysis failed. Please try again.")
     return {**result, **decide(result)}
+
+
+
+PUBLIC = Path(__file__).resolve().parent.parent / "public"
+if PUBLIC.is_dir():
+    app.mount("/", StaticFiles(directory=PUBLIC, html=True), name="public")

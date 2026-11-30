@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ComplaintIQ | Complaint triage</title>
+    <meta name="description"
+        content="Classifies customer complaints, drafts cited replies with RAG, and escalates uncertain cases to a human.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <polyline points="9 12 11 14 15 10" />
+                </svg>
+            </span>
+            <div>
+                <h1>ComplaintIQ</h1>
+                <p>Complaint triage with human review</p>
+            </div>
+        </div>
+        <span class="pill">Demo · public CFPB data</span>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <span class="eyebrow">AI-assisted complaint desk</span>
+                <h2>From a messy complaint to a cited, reviewed reply.</h2>
+                <p>Paste a customer complaint. ComplaintIQ finds the right help page, drafts a reply from it, and sends
+                    anything risky or unclear to a person.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 380 150" fill="none">
+                    <path class="flow" d="M104 75 H138" />
+                    <path class="flow" d="M232 75 H266" />
+                    <rect x="10" y="30" width="94" height="90" rx="12" class="art-card" />
+                    <rect x="24" y="46" width="48" height="7" rx="3.5" class="art-line" />
+                    <rect x="24" y="62" width="64" height="7" rx="3.5" class="art-line" />
+                    <rect x="24" y="78" width="38" height="7" rx="3.5" class="art-line" />
+                    <rect x="24" y="96" width="30" height="10" rx="5" class="art-tag" />
+                    <rect x="138" y="30" width="94" height="90" rx="12" class="art-card" />
+                    <circle cx="182" cy="68" r="15" class="art-ring" />
+                    <line x1="193" y1="79" x2="205" y2="91" class="art-handle" />
+                    <rect x="152" y="100" width="66" height="6" rx="3" class="art-line" />
+                    <rect x="266" y="30" width="94" height="90" rx="12" class="art-card ok" />
+                    <polyline points="293 76 307 90 334 60" class="art-check" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="how">
+            <div class="how-card">
+                <span class="ico c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                    </svg></span>
+                <strong>Read</strong><span>Category and urgency</span>
+            </div>
+            <div class="how-card">
+                <span class="ico c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg></span>
+                <strong>Search</strong><span>Official help pages</span>
+            </div>
+            <div class="how-card">
+                <span class="ico c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg></span>
+                <strong>Draft</strong><span>Reply with a source</span>
+            </div>
+            <div class="how-card">
+                <span class="ico c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <polyline points="9 12 11 14 15 10" />
+                    </svg></span>
+                <strong>Check</strong><span>Escalate if unsure</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="layout">
+        <section class="panel">
+            <h3 class="panel-title">Customer complaint</h3>
+            <div class="samples" id="samples" aria-label="Sample complaints"></div>
+            <textarea id="text" maxlength="3000" rows="10"
+                placeholder="Paste a complaint here, or pick a sample above..."></textarea>
+            <div class="row">
+                <span id="count" class="muted">0 / 3000</span>
+                <div class="actions">
+                    <button id="clear" class="ghost" type="button">Clear</button>
+                    <button id="go" class="primary" type="button" disabled>
+                        <span class="btn-label">Analyze</span><span class="spinner" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+            <p class="note">Demo only. Please do not paste personal information.</p>
+        </section>
+
+        <section class="panel" aria-live="polite">
+            <h3 class="panel-title">Analysis</h3>
+
+            <div id="empty" class="empty">
+                <svg class="empty-art" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+                    <rect x="22" y="14" width="76" height="62" rx="10" />
+                    <line x1="36" y1="34" x2="84" y2="34" />
+                    <line x1="36" y1="46" x2="72" y2="46" />
+                    <line x1="36" y1="58" x2="60" y2="58" />
+                </svg>
+                <p><strong>Nothing analyzed yet</strong></p>
+                <p class="muted">Pick a sample or paste a complaint, then press Analyze.</p>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="progress"><span></span></div>
+                <ul class="steps" id="steps">
+                    <li>Reading the complaint</li>
+                    <li>Searching help documents</li>
+                    <li>Drafting a cited reply</li>
+                    <li>Running safety checks</li>
+                </ul>
+            </div>
+
+            <div id="error" class="error hidden" role="alert"></div>
+
+            <div id="result" class="result hidden">
+                <div id="banner" class="banner">
+                    <div class="banner-icon" id="bannerIcon"></div>
+                    <div>
+                        <strong id="bannerTitle"></strong>
+                        <p id="bannerSub"></p>
+                    </div>
+                </div>
+                <ul id="reasons" class="reasons"></ul>
+
+                <div class="badges">
+                    <span class="badge" id="catBadge"></span>
+                    <span class="badge" id="urgBadge"></span>
+                </div>
+
+                <div class="meter-wrap">
+                    <div class="meter-label"><span>Best help-page match</span><span id="scoreText"></span></div>
+                    <div class="meter">
+                        <div id="meterFill" class="meter-fill"></div>
+                        <div id="meterMark" class="meter-mark" title="Minimum score"></div>
+                    </div>
+                    <p class="muted tiny">The line marks the minimum score needed to avoid escalation.</p>
+                </div>
+
+                <div class="reply-head">
+                    <h3>Draft reply</h3><button id="copy" class="ghost small" type="button">Copy</button>
+                </div>
+                <textarea id="reply" rows="7" aria-label="Draft reply (editable)"></textarea>
+                <p id="noReply" class="muted hidden">No draft was written because the help documents do not clearly
+                    answer this complaint.</p>
+
+                <p class="source" id="sourceRow">Source: <a id="sourceLink" target="_blank"
+                        rel="noopener noreferrer"></a></p>
+                <details>
+                    <summary>Help pages considered</summary>
+                    <ul id="sourceList" class="sources"></ul>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>Not affiliated with any bank. Drafts are suggestions and must be reviewed by a person.</footer>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
