@@ -26,7 +26,7 @@ def process(body: ComplaintIn):
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         # Log only the error type (never keys or full details), tell the user a safe message.
-        print("analyze failed:", type(e).__name__)
+        print("analyze failed:", type(e).__name__, str(e)[:300])
         raise HTTPException(status_code=502, detail="Analysis failed. Please try again.")
     return {**result, **decide(result)}
 
