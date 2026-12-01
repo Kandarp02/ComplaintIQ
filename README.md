@@ -119,7 +119,7 @@ tests/                unit tests (gate rules, chunking, data checks)
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Mac/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 ```
 
 2. **Configure.** Copy `.env.example` to `.env` and fill it in:

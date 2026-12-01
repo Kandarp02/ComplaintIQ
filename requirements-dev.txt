@@ -1,0 +1,14 @@
+google-genai
+psycopg[binary]
+pgvector
+python-dotenv
+numpy
+pandas
+datasets
+requests
+beautifulsoup4
+trafilatura
+pydantic
+pytest
+fastapi
+uvicorn
